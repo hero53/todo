@@ -1,0 +1,66 @@
+package com.example.todo.sevice;
+
+import com.example.todo.dto.TodoRequest;
+import com.example.todo.dto.TodoResponse;
+import com.example.todo.entity.Todo;
+import com.example.todo.repository.TodoRepository;
+import jakarta.transaction.Transactional;
+import org.springframework.data.crossstore.ChangeSetPersister;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+@Transactional
+public class TodoService {
+    private TodoRepository repository;
+
+    public TodoService(TodoRepository repository) {
+        this.repository = repository;
+    }
+
+
+    public List<TodoResponse> findAll(){
+        return repository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    public TodoResponse findById(Long id){
+        return repository.findById(id).map(this::toResponse).orElse(null);
+    }
+
+    public TodoResponse create(TodoRequest request) {
+        Todo todo = new Todo();
+        todo.setTitle(request.getTitle());
+        todo.setDescription(request.getDescription());
+        todo.setDateEcheance(request.getDateEcheance());
+        return toResponse(repository.save(todo));
+    }
+
+    public TodoResponse update(long id,TodoRequest request){
+        Todo todo = repository.findById(id).orElse(null);
+        todo.setTitle(request.getTitle());
+        todo.setDescription(request.getDescription());
+        todo.setDateEcheance(request.getDateEcheance());
+        return toResponse(repository.save(todo));
+    }
+
+    public void delete(Long id) {
+        if(!repository.existsById(id)) {
+            try {
+                throw new ChangeSetPersister.NotFoundException();
+            } catch (ChangeSetPersister.NotFoundException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        repository.deleteById(id);
+    }
+
+    private TodoResponse toResponse(Todo t){
+        return new TodoResponse(t.getId(),t.getTitle(),t.getDescription(),t.isTermine(),t.getDateEcheance());
+    }
+
+}
