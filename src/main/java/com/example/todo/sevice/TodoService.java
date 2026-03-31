@@ -6,6 +6,9 @@ import com.example.todo.entity.Todo;
 import com.example.todo.repository.TodoRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.data.crossstore.ChangeSetPersister;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,8 +24,12 @@ public class TodoService {
     }
 
 
-    public List<TodoResponse> findAll(){
-        return repository.findAll()
+    public List<TodoResponse> findAll(int page, int size, String sortBy,String direction) {
+        Sort sort = direction.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+        Pageable pageable = PageRequest.of(page, size, sort);
+        return repository.findAll(pageable)
                 .stream()
                 .map(this::toResponse)
                 .toList();
