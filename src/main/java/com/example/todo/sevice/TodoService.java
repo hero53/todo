@@ -87,7 +87,7 @@ public class TodoService {
     }
 
     private TodoResponse toResponse(Todo t){
-        return new TodoResponse(t.getId(),t.getTitle(),t.getDescription(),t.isTermine(),t.getDateEcheance());
+        return new TodoResponse(t.getId(),t.getTitle(),t.getDescription(),t.isTermine(),t.getDateEcheance(), t.getProprete());
     }
 
 }
