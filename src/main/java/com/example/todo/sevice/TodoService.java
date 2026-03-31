@@ -29,6 +29,7 @@ public class TodoService {
                 ? Sort.by(sortBy).descending()
                 : Sort.by(sortBy).ascending();
         Pageable pageable = PageRequest.of(page, size, sort);
+
         return repository.findAll(pageable)
                 .stream()
                 .map(this::toResponse)

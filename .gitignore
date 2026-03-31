@@ -31,3 +31,26 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Maven / Java
+/target/
+*.class
+*.log
+
+# IDE
+*.iml
+.idea/
+.vscode/
+.DS_Store
+
+# Spring / Env
+.env*
+*.env
+
+# Test reports
+/surefire-reports/
+/failsafe-reports/
+
+# Temporary
+*.tmp
+*.bak
